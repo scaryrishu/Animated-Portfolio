@@ -63,8 +63,9 @@ export default function About() {
               <p className="text-gray-300 leading-relaxed">
                 I build scalable, modern applications with a strong focus on
                 clean architecture, delightful UX, and performance. My toolkit
-                spans Java, React, Next.js, TypeScript, Tailwind CSS, and
-                RESTful APIs.
+                spans JavaScript, React and the MERN stack,
+                with hands-on experience in real-time apps (Socket.io) and
+                cloud integrations (Cloudinary).
               </p>
             </motion.div>
 
@@ -72,7 +73,7 @@ export default function About() {
             <div className="flex flex-wrap gap-4 mb-6">
               <div className="bg-white/5 border border-white/10 px-4 py-3 rounded-xl backdrop-blur-md shadow-md shadow-white/5">
                 <p className="text-sm text-gray-400">Experience</p>
-                <p className="font-bold">1+ years</p>
+                <p className="font-bold">2+ years</p>
               </div>
 
               <div className="bg-white/5 border border-white/10 px-4 py-3 rounded-xl backdrop-blur-md shadow-md shadow-white/5">

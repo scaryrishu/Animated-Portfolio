@@ -6,13 +6,22 @@ const Projects = () => {
 
   const cards = [
     {
-      icon: "✨",
+      icon: "💬",
+      title: "Chatly",
+      desc: "A full-stack real-time chat application with instant messaging, media sharing, and a responsive UI — built with a Node/Express backend and React frontend.",
+      tags: ["React", "Node.js", "Express", "MongoDB", "Socket.io", "Cloudinary"],
+      demo: "https://chatly-app-six.vercel.app",
+      github: "https://github.com/scaryrishu/chatly-app",
+      featured: true,
+      category: "Full Stack",
+    },
+    {
+      icon: "🪪",
       title: "Animated Portfolio",
       desc: "A personal developer portfolio with smooth animations, starry background, dark theme, and fully responsive layout built from scratch.",
       tags: ["React", "Tailwind CSS", "Framer Motion"],
       demo: "#",
-      github: "#",
-      featured: true,
+      github: "https://github.com/scaryrishu/Animated-Portfolio",
       category: "Frontend",
     },
     {
@@ -21,16 +30,25 @@ const Projects = () => {
       desc: "A fully functional e-commerce clone of Amazon with product listings, cart functionality, and a clean responsive UI matching the real site.",
       tags: ["HTML", "CSS", "JavaScript"],
       demo: "https://scaryrishu.github.io/Amazon-Clone/",
-      github: "https://github.com/scaryrishu/Amazon-Clone,",
+      github: "https://github.com/scaryrishu/Amazon-Clone",
       category: "Frontend",
     },
     {
       icon: "💱",
       title: "Currency Exchanger",
       desc: "A real-time currency exchange app that converts between multiple currencies using live exchange rate APIs with a clean and minimal UI.",
-      tags: ["HTML","CSS","JavaScript", "Exchange Rate API"],
+      tags: ["HTML", "CSS", "JavaScript", "Exchange Rate API"],
       demo: "https://scaryrishu.github.io/currency-converter/",
       github: "https://github.com/scaryrishu/currency-converter",
+      category: "Frontend",
+    },
+    {
+      icon: "🎮",
+      title: "Tic-Tac-Toe",
+      desc: "A responsive Tic-Tac-Toe game with a clean UI, built using plain HTML, CSS, and JavaScript.",
+      tags: ["HTML", "CSS", "JavaScript"],
+      demo: "https://scaryrishu.github.io/Tic-Tac-Toe/",
+      github: "https://github.com/scaryrishu/Tic-Tac-Toe",
       category: "Frontend",
     },
   ];
@@ -86,11 +104,10 @@ const Projects = () => {
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${
-                activeTab === tab
+              className={`px-5 py-2 rounded-full text-sm font-medium border transition-all duration-200 ${activeTab === tab
                   ? "bg-blue-500/15 border-blue-500/50 text-blue-400"
                   : "bg-transparent border-white/10 text-gray-500 hover:border-blue-500/30 hover:text-blue-400"
-              }`}
+                }`}
             >
               {tab}
             </button>
@@ -104,7 +121,7 @@ const Projects = () => {
           {filtered.map((project, i) => (
             <div
               key={i}
-              className="relative h-full flex flex-col bg-white/[0.03] border border-white/[0.08/] rounded-2xl p-7 hover:border-blue-500/25 hover:bg-blue-500/[0.04] hover:-translate-y-1.5 transition-all duration-300"
+              className="relative h-full flex flex-col bg-white/[0.03] border border-white/[0.08] rounded-2xl p-7 hover:border-blue-500/25 hover:bg-blue-500/[0.04] hover:-translate-y-1.5 transition-all duration-300"
             >
               {project.featured && (
                 <span className="absolute top-5 right-5 text-[10px] tracking-widest uppercase text-yellow-400 bg-yellow-400/10 border border-yellow-400/20 px-3 py-1 rounded-full">

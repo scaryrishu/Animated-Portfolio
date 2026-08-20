@@ -24,8 +24,8 @@ const experiences = [
     organizer: "Independent Learning",
     year: "2023 – Present",
     description:
-      "Continuously building proficiency across modern web technologies through projects, courses, and open-source contributions. Focused on full-stack development, UI/UX design, and developer tooling.",
-    skills: ["React", "JavaScript", "Tailwind CSS", "Node.js", "Git"],
+      "Continuously building proficiency across modern web technologies by building projects and learning through courses. Focused on full-stack development, UI/UX design, and developer tooling.",
+    skills: ["React","Node.js", "Express", "MongoDB", "Tailwind CSS", "Socket.io", "JavaScript", "Git"],
     color: "#34d399",
   },
 ];

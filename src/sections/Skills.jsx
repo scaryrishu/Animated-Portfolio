@@ -1,9 +1,8 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import ParticleBackground from "../components/ParticlesBackground";
-import { FaReact, FaNodeJs, FaDocker, FaJava } from "react-icons/fa";
+import { FaReact, FaNodeJs } from "react-icons/fa";
+import { IoLogoJavascript } from "react-icons/io5";
 import {
-  SiTypescript,
-  SiNextdotjs,
   SiMongodb,
   SiTailwindcss,
   SiFastapi,
@@ -11,53 +10,96 @@ import {
 } from "react-icons/si";
 
 export default function SkillsMarqueeFade() {
+  const containerRef = useRef(null);
+  const trackRef = useRef(null);
+  const [repeatCount, setRepeatCount] = useState(1);
+
+  const skills = [
+    { name: "FastAPI", icon: <SiFastapi size={28} /> },
+    { name: "Python", icon: <SiPython size={28} /> },
+    { name: "Node.js", icon: <FaNodeJs size={28} /> },
+    { name: "MongoDB", icon: <SiMongodb size={28} /> },
+    { name: "JavaScript", icon: <IoLogoJavascript size={28} /> },
+    { name: "React", icon: <FaReact size={28} /> },
+    { name: "Tailwind CSS", icon: <SiTailwindcss size={28} /> },
+  ];
+
   const Glow = [
     "-top-10 -left-10 w-[360px] h-[360px] opacity-20 blur-[80px]",
     "-bottom-10 -right-20 w-[360px] h-[360px] opacity-20 blur-[120px]",
     "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200px] h-[200px] opacity-20 blur-[100px]",
   ];
 
-  const skills = [
-    { name: "FastAPI", icon: <SiFastapi size={28} /> },
-    { name: "Python", icon: <SiPython size={28} /> },
-    { name: "Docker", icon: <FaDocker size={28} /> },
-    { name: "Node.js", icon: <FaNodeJs size={28} /> },
-    { name: "MongoDB", icon: <SiMongodb size={28} /> },
-    { name: "Angular", icon: <span className="text-2xl font-bold">A</span> },
-    { name: "Java", icon: <FaJava size={28} /> },
-    { name: "React", icon: <FaReact size={28} /> },
-    { name: "Next.js", icon: <SiNextdotjs size={28} /> },
-    { name: "TypeScript", icon: <SiTypescript size={28} /> },
-    { name: "Tailwind CSS", icon: <SiTailwindcss size={28} /> },
-  ];
+  /*
+    Create enough copies to fill wide screens, then duplicate that full set.
+    The animation moves exactly one full set (-50%), giving a seamless loop.
+  */
+  const repeatedSkills = Array(repeatCount).fill(skills).flat();
+  const marqueeSkills = [...repeatedSkills, ...repeatedSkills];
+
+  useEffect(() => {
+    const updateRepeatCount = () => {
+      const container = containerRef.current;
+      const track = trackRef.current;
+
+      if (!container || !track) return;
+
+      // Track contains two identical sets, so divide by 2 for one set's width.
+      const oneSetWidth = track.scrollWidth / 2;
+      const containerWidth = container.offsetWidth;
+
+      if (oneSetWidth <= 0) return;
+
+      // Add one extra copy so the marquee always has enough content.
+      const neededCopies = Math.max(
+        1,
+        Math.ceil(containerWidth / oneSetWidth) + 1
+      );
+
+      if (neededCopies !== repeatCount) {
+        setRepeatCount(neededCopies);
+      }
+    };
+
+    updateRepeatCount();
+
+    const resizeObserver = new ResizeObserver(updateRepeatCount);
+
+    if (containerRef.current) {
+      resizeObserver.observe(containerRef.current);
+    }
+
+    return () => resizeObserver.disconnect();
+  }, [repeatCount]);
 
   return (
-    <section id="skills" className="relative w-full bg-black py-20 overflow-hidden">
+    <section
+      id="skills"
+      className="relative w-full overflow-hidden bg-black py-20"
+    >
       <ParticleBackground />
 
-      {/* Glow Effects */}
-      <div className="absolute inset-0 pointer-events-none">
+      {/* Glow effects */}
+      <div className="pointer-events-none absolute inset-0">
         {Glow.map((glow, index) => (
           <div
             key={index}
-            className={`absolute rounded-full bg-linear-to-r from-[#6366f1] via-[#3b82f6] to-[#0ea5e9] animate-pulse ${glow}`}
+            className={`absolute animate-pulse rounded-full bg-linear-to-r from-[#6366f1] via-[#3b82f6] to-[#0ea5e9] ${glow}`}
           />
         ))}
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4">
-        {/* Heading */}
-        <h2 className="text-4xl md:text-5xl font-bold text-cyan-400 text-center mb-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-4">
+        <h2 className="mb-6 text-center text-4xl font-bold text-cyan-400 md:text-5xl">
           My Skills
         </h2>
 
-        {/* Subheading */}
-        <p className="text-gray-400 text-center mb-10">
+        <p className="mb-10 text-center text-gray-400">
           Modern Applications | Modern Technologies
         </p>
 
-        {/* Marquee Container with Fade */}
         <div
+          ref={containerRef}
           className="relative overflow-hidden"
           style={{
             maskImage:
@@ -66,16 +108,17 @@ export default function SkillsMarqueeFade() {
               "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
           }}
         >
-          <div className="flex animate-marquee whitespace-nowrap">
-            {skills.concat(skills).map((skill, i) => (
+          <div ref={trackRef} className="animate-marquee flex w-max">
+            {marqueeSkills.map((skill, index) => (
               <div
-                key={i}
-                className="flex flex-col items-center justify-center w-24 mx-4"
+                key={`${skill.name}-${index}`}
+                className="mx-4 flex w-24 shrink-0 flex-col items-center justify-center"
               >
-                <div className="w-16 h-16 flex items-center justify-center rounded-full bg-[#0f172a] text-cyan-400 shadow-lg">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#0f172a] text-cyan-400 shadow-lg">
                   {skill.icon}
                 </div>
-                <span className="text-gray-400 mt-2 text-center text-sm">
+
+                <span className="mt-2 text-center text-sm text-gray-400">
                   {skill.name}
                 </span>
               </div>
@@ -84,19 +127,20 @@ export default function SkillsMarqueeFade() {
         </div>
       </div>
 
-      {/* Marquee Animation */}
       <style jsx>{`
         @keyframes marquee {
-          0% {
-            transform: translateX(0%);
+          from {
+            transform: translate3d(0, 0, 0);
           }
-          100% {
-            transform: translateX(-50%);
+          to {
+            transform: translate3d(-50%, 0, 0);
           }
         }
+
         .animate-marquee {
-          display: flex;
           animation: marquee 25s linear infinite;
+          backface-visibility: hidden;
+          will-change: transform;
         }
       `}</style>
     </section>
